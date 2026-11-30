@@ -59,7 +59,7 @@ document.getElementById('leadForm').addEventListener('submit',async e=>{
    "Phone: "+(data.phone||""),
    "Request: "+(data.requestType||"Other"),
    "Message: "+(data.message||"")
-  ].join("\\n");
+  ].join("\n");
   status.textContent="WhatsApp par request bheji ja rahi hai...";
   window.open("https://wa.me/923061035806?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
   return;
