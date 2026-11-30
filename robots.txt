@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harissaeed030.github.io/green-fiber-net/sitemap.xml
