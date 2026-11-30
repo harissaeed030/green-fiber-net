@@ -52,7 +52,18 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const API_BASE = "";
 document.getElementById('leadForm').addEventListener('submit',async e=>{
  e.preventDefault();const status=document.getElementById('status');const data=Object.fromEntries(new FormData(e.target).entries());
- if(!API_BASE){status.textContent="Backend abhi configure nahi. Barah-e-karam WhatsApp par rabta karein.";return;}
+ if(!API_BASE){
+  const message=[
+   "Hello Green Fiber Net, I want to contact you.",
+   "Name: "+(data.name||""),
+   "Phone: "+(data.phone||""),
+   "Request: "+(data.requestType||"Other"),
+   "Message: "+(data.message||"")
+  ].join("\\n");
+  status.textContent="WhatsApp par request bheji ja rahi hai...";
+  window.open("https://wa.me/923061035806?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+  return;
+ }
  status.textContent="Submitting...";
  try{const r=await fetch(API_BASE+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
  const j=await r.json();if(!r.ok)throw new Error(j.error||"Request failed");status.textContent="Request receive ho gayi. Shukriya!";e.target.reset();
