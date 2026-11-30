@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GFN_VERSION', '1.0.0' );
+define( 'GFN_VERSION', '1.0.1' );
 
 /* ---------- Business data (single source for structured data and FAQ) ---------- */
 function gfn_packages() {
